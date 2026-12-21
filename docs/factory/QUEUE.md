@@ -24,18 +24,16 @@ The corresponding live labels use the `factory:` prefix, for example
 
 ---
 
-## Example entry (delete this)
-
-## FQ-142: Expired tokens return 500 instead of 401
+## FQ-1: Add a persistent light and dark theme toggle
 - disposition: ready-to-implement
-- source: https://github.com/owner/repo/issues/142
-- last_triaged: 2026-08-16
-- repro: confirmed
-- files_expected: src/auth/verify.ts, src/auth/verify.test.ts
-- load_bearing: true
-- gate_level: deep
-- done_when: `verify.test.ts` has a case for an expired token asserting a 401 response, it fails on `main`, and it passes after the change
+- source: https://github.com/ciprianvradu/factory-demo/issues/1
+- last_triaged: 2026-12-21
+- repro: not-attempted (new feature request; no theme toggle, `prefers-color-scheme`, or `localStorage` theme logic currently exists in `app/`, `components/`, or `lib/`)
+- files_expected: lib/theme.ts, lib/theme.test.ts, components/theme-toggle.tsx, app/layout.tsx, app/globals.css
+- load_bearing: false
+- gate_level: full
+- done_when: Accessible header theme control toggles light/dark with visible focus, resolves system preference when unset, persists explicit choice in localStorage (safely handling storage failures), avoids initial theme flash, keeps both Discover and About nav links usable at 375px, new test file lib/theme.test.ts covers resolution and persistence, full gates report GREEN, and manual checks pass at 375px and 1440px.
 - confidence: high
-- notes: `src/auth/**` is load-bearing, so this cannot be auto-implemented despite being simple. Route through factory-spec or implement with a forced human read.
+- notes: Explicitly permitted by `AUTOMATABLE` ("theme UI that stays within the existing TMDB boundary"). Keep localStorage behind a small tested helper and add a new test file without modifying `lib/tmdb.test.ts`. Avoid hiding the About nav link at 375px.
 
 ---
